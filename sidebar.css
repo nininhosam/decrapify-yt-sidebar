@@ -1,0 +1,104 @@
+ytd-guide-renderer #sections>ytd-guide-section-renderer>#items:has(> ytd-guide-entry-renderer > a[href="/"]) {
+  display: flex !important;
+  flex-direction: column !important;
+
+  &> :not(ytd-guide-entry-renderer:has(> a[href="/"]),
+    ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/you"]),
+    ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/subscriptions"])) {
+    display: none !important;
+  }
+
+  &>ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/you"], a[href="/feed/subscriptions"]) {
+
+    &,
+    &>#header,
+    &>#section-items-wrapper,
+    &>#section-items-wrapper>#section-items {
+      display: contents !important;
+    }
+
+    & #expander-collapser-button {
+      display: none !important;
+    }
+  }
+
+  &>ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/you"]) {
+
+    &>#header,
+    & #section-items> :not( :has(> a[href="/feed/history"]),
+      :has(> a[href="/feed/playlists"]),
+      :has(> a[href="/playlist?list=WL"])) {
+      display: none !important;
+    }
+  }
+
+  &>ytd-guide-entry-renderer:has(> a[href="/"]) {
+    order: 1;
+  }
+
+  & a[href="/feed/subscriptions"] {
+    cursor: pointer;
+  }
+
+  & #header-entry:has(> a[href="/feed/subscriptions"]) {
+    order: 2;
+  }
+
+  &::before {
+    order: 3;
+  }
+
+  & ytd-guide-entry-renderer:has(> a[href="/feed/history"]) {
+    order: 4;
+  }
+
+  & ytd-guide-entry-renderer:has(> a[href="/feed/playlists"]) {
+    order: 5;
+  }
+
+  & ytd-guide-entry-renderer:has(> a[href="/playlist?list=WL"]) {
+    order: 6;
+  }
+
+  &::after {
+    order: 7;
+  }
+
+  &>ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/subscriptions"]) #section-items>* {
+    order: 8;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    flex: none;
+    margin: 12px 0;
+    border-top: 1px solid var(--yt-spec-10-percent-layer, rgba(128, 128, 128, .3));
+  }
+
+  & ytd-guide-entry-renderer {
+    margin-inline-start: 0 !important;
+    flex: none;
+  }
+
+  & ytd-guide-entry-renderer::before,
+  & ytd-guide-entry-renderer::after,
+  & #header::before,
+  & #header::after,
+  & #section-items::before,
+  & #section-items::after,
+  & #section-items-wrapper::before,
+  & #section-items-wrapper::after {
+    display: none !important;
+  }
+
+  & #header-entry:has(> a[href="/feed/subscriptions"]):hover {
+    background: var(--yt-spec-badge-chip-background, rgba(128, 128, 128, .2));
+    border-radius: 10px;
+  }
+}
+
+ytd-guide-renderer:has(#items > ytd-guide-entry-renderer > a[href="/"])>#footer {
+  display: none !important;
+}
